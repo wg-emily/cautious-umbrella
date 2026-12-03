@@ -1,0 +1,17 @@
+"""
+Returns a list of employees along with their roles and moods.
+"""
+query EmployeeNameRoleMood {
+    employees {
+        id
+        details { forename surname }
+        role {
+            __typename
+            title
+            departments
+            ... on Engineer { engineerType }
+            ... on Operator { operatorType }
+        }
+        currentMood
+    }
+}
